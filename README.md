@@ -2,6 +2,8 @@
 
 An industry-standard ATS Resume Optimizer that enforces strict truthfulness by preventing hallucinated skills and preserving the user's original resume template.
 
+**🔗 [Live Demo](https://truth-ful-resume-optimizer.vercel.app/)**
+
 ![Project Preview](frontend/src/assets/hero.png)
 
 ## 🌟 Key Features
