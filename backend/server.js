@@ -143,9 +143,11 @@ app.post('/api/download-docx', async (req, res) => {
 const http = require('http');
 const server = http.createServer(app);
 
-server.listen(port, () => {
-  console.log(`Server is running on port ${port}`);
-});
+if (process.env.NODE_ENV !== 'production') {
+  server.listen(port, () => {
+    console.log(`Server is running on port ${port}`);
+  });
+}
 
 server.on('error', (err) => {
   console.error('Server error:', err);
@@ -159,5 +161,4 @@ process.on('unhandledRejection', (reason, promise) => {
   console.error('Unhandled Rejection at:', promise, 'reason:', reason);
 });
 
-// Prevent Node from exiting just in case
-setInterval(() => {}, 1000 * 60 * 60);
+module.exports = app;
